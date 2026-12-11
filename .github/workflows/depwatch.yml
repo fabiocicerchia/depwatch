@@ -1,24 +1,26 @@
-# depwatch measuring depwatch. The action in this repository's root is the one
-# under test here — `uses: ./` — so a change that breaks it fails the pull
-# request that made it, rather than the first repository to pin the next tag.
+# Managed centrally — edit the shared config, not this copy.
 #
-# All three gates are set unconditionally and the event decides which can fire:
-# the ratchet needs a base ref, so it gates pull requests and reports itself
-# skipped everywhere else, while the absolute budget applies everywhere. The
-# alternative — `github.event_name == 'pull_request' && '' || '5'` — reads like a
-# ternary and is not one: the empty branch is falsy, so `||` takes over and both
-# events get 5.
+# FC-GEN-009 — runtime and language versions inside their support window, no
+# deprecated APIs — had nothing enforcing it. It is also the gap behind the Go
+# CVEs that shipped: those workflows used `go-version: stable`, so only the
+# `toolchain` directive was ever exposed and nothing watched the pin.
 #
-# Weekly as well as on pushes: drift grows while nobody commits. A dependency
-# does not have to change for you to fall behind it.
-
+# The **ratchet**, not an absolute budget. `max-libyears` on a repo that is
+# already behind is either set high enough never to fire, or low enough that
+# every pull request is red for debt it did not create. `max-libyears-increase:
+# 0` gates from day one: whatever the total is, do not make it worse. The
+# ratchet needs a base ref, so it gates pull requests and reports itself skipped
+# on schedule and dispatch.
+#
+# Gate on drift, report viability. Drift is arithmetic over published release
+# dates; viability is a weighted read of maintainer signals. Do not set
+# `max-replace` as a merge gate.
 name: depwatch
 
 on:
-  push:
-    branches: [main]
   pull_request:
-  schedule: [{ cron: "23 5 * * 1" }]
+  schedule:
+    - cron: "0 5 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -31,33 +33,21 @@ concurrency:
 jobs:
   drift:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: write  # the sticky comment on pull requests
     steps:
+      # Default depth 1, deliberately. The ratchet does measure the base branch,
+      # but the action fetches that ref itself (`--depth=1`) rather than asking
+      # every caller for `fetch-depth: 0` and producing a meaningless diff when
+      # they forget. A full-history clone here would buy nothing and cost a
+      # download proportional to the repo's age.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
-      - id: depwatch
-        uses: ./
+      # One step per manifest — the action takes one. Swap `manifest` for this
+      # repo's own: go.mod, pyproject.toml, package.json, .terraform.lock.hcl.
+      #
+      # Skips only in the template, which ships no manifest. check-drift.sh is
+      # template-only. Step level, not job level: hashFiles needs the checkout.
+      - uses: fabiocicerchia/depwatch@30cde77c2137028bf82a6a9587e5094686ba0d1a  # v1.6.6
+        if: hashFiles('check-drift.sh') == ''
         with:
           manifest: package.json
-          # --- the threshold ---
-          # A budget with headroom over today's figure, not a number pinned to
-          # it: this repository has four dependencies, and one of them cutting a
-          # major release should show up in the report, not as a red build on a
-          # commit that touched nothing.
-          max-libyears: 5
-          max-replace: 0
-          # The ratchet, which needs a base ref: it gates pull requests and is
-          # skipped with a notice on push, schedule and dispatch.
-          max-libyears-increase: 0.5
-          # Maintainer, archived and last-commit signals. GITHUB_TOKEN is passed
-          # by default, which is what keeps the API from throttling them.
-          deep: true
-          chart: quadrant.svg
-          # A no-op off a pull request, so it needs no condition of its own.
-          comment: true
-          artifact: depwatch-report
-
-      - name: Drift
-        run: echo "${{ steps.depwatch.outputs.libyears }} libyears (${{ steps.depwatch.outputs.delta || 'no baseline' }})"
+          max-libyears-increase: 0

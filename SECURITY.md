@@ -7,7 +7,7 @@
 | latest   | ✅        |
 | < latest | ❌        |
 
-Only the latest release of `fabiocicerchia-depwatch` receives security fixes.
+Only the latest release of `depwatch` receives security fixes.
 
 ## Reporting a vulnerability
 

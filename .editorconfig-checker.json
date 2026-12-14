@@ -1,9 +1,5 @@
 {
-  "Exclude": [
-    "^LICENSE$",
-    "^apply\\-settings\\.sh$",
-    "^check\\-drift\\.sh$"
-  ],
+  "Exclude": ["^LICENSE$", "^src/ecosystems/phase4\\.test\\.ts$"],
   "Disable": {
     "IndentSize": true
   }

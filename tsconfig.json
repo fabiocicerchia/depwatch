@@ -1,26 +1,23 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "module": "ESNext",
-    "moduleResolution": "bundler",
+    "lib": ["ES2022"],
+    "module": "node16",
+    "moduleResolution": "node16",
+    "rootDir": "src",
     "outDir": "dist",
-    "noEmit": true,
     "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "exactOptionalPropertyTypes": true,
+    "isolatedModules": true,
     "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
-    // DOM is here only because the shared registry-client caches in
-    // sessionStorage when it runs in a browser; under Node the access throws and
-    // is caught, so the cache is simply a no-op.
-    "lib": ["ES2022", "DOM"],
-    "types": ["node"],
-    // No baseUrl: TypeScript 7 removed it. It was "." here, which is already
-    // what `paths` resolves against by default, so the entries below are
-    // unchanged.
-    // The engine comes from the infra-toolbox checkout when one sits beside this
-    // repo; src/lib is the fallback so a bare clone builds, type-checks and
-    // tests on its own. esbuild reads these same paths, in this same order, at
-    // bundle time.
-    "paths": { "@lib/*": ["../infra-toolbox/src/lib/*", "./src/lib/*"] }
+    "declaration": true,
+    "sourceMap": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
 }

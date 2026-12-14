@@ -1,0 +1,42 @@
+// `.jsonc`, not `.json`: Biome reads both, and the reasoning below is worth
+// more in the file than in a commit message. It also keeps the `check-json`
+// pre-commit hook off it — JSONC is not JSON.
+{
+  "$schema": "https://biomejs.dev/schemas/2.5.7/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "ignoreUnknown": true
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true
+    }
+  },
+  // FC-GEN-045 is 120 columns. Enforced by the formatter rather than by hand: a
+  // hand-wrapped line drifts back the first time someone runs a formatter, and
+  // a formatter-produced diff is reproducible — re-running it changes nothing.
+  //
+  // On for a new repo. Turning it on in an existing one means a whole-tree
+  // reformat, which belongs in its own commit ahead of any behaviour change.
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 120
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "semicolons": "always",
+      "trailingCommas": "all",
+      "arrowParentheses": "always"
+    }
+  },
+  // Import sorting reorders code, which formatting is not about.
+  "assist": { "enabled": false }
+}

@@ -61,7 +61,7 @@ stealing — pulse is the viability axis, nearly free from the same API response
 
 Two axes, computed independently, then crossed:
 
-```
+```text
   depwatch check <manifest>
       │
   resolve input ──────────► a lock beside the manifest wins over the manifest:

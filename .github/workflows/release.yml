@@ -82,8 +82,6 @@ jobs:
           manifest-file: .release-please-manifest.json
           skip-github-pull-request: true
 
-
-
   # The repo's own publish-extension.yml; it attaches the packaged extension, so
   # it runs while the release is still a draft.
   extension:
@@ -151,7 +149,6 @@ jobs:
           # Tag HEAD: a depth-1 checkout never fetched "$TAG".
           git tag -f "$MAJOR"
           git push -f origin "refs/tags/$MAJOR"
-
 
   # Phase 2 — open/update the next release PR, now that the tag exists.
   #

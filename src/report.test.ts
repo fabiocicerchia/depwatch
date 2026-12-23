@@ -136,7 +136,7 @@ describe("progress", () => {
 // What a scan costs in requests, asserted as numbers rather than measured as
 // time. A wall-clock benchmark on a shared CI runner tells you about the runner;
 // the request count is deterministic, and it is the thing that actually decides
-// whether scanning on every save is affordable. CLAUDE.md's "don't add an
+// whether scanning on every save is affordable. AGENTS.md's "don't add an
 // uncached fetch" is a rule with no teeth until something counts.
 describe("request budget", () => {
   afterEach(() => vi.restoreAllMocks());

@@ -12,7 +12,7 @@ This plugin does not reimplement any of that. It runs the `depwatch` CLI and
 renders what it reports, so the number in your editor and the number in CI come
 from the same code.
 
-```
+```text
   "express": "^4.16.0",     8.18 ly · Upgrade
   "request": "2.88.0",      1.51 ly · Replace
 ```
@@ -30,7 +30,7 @@ from the same code.
 The plugin lives in `extensions/nvim/` of the depwatch repository, so point your
 manager at that subdirectory.
 
-**lazy.nvim**
+**lazy.nvim**:
 
 ```lua
 {
@@ -42,7 +42,7 @@ manager at that subdirectory.
 }
 ```
 
-**vim-plug**
+**vim-plug**:
 
 ```vim
 Plug 'fabiocicerchia/depwatch', { 'rtp': 'extensions/nvim' }
@@ -173,7 +173,7 @@ reads, so committing it gives CI and every editor one answer.
 The VS Code extension imports depwatch's TypeScript engine directly. Neovim
 cannot, so this runs the CLI — everything below follows from that.
 
-**Dropped**
+**Dropped**:
 
 | Setting | Why |
 | --- | --- |
@@ -186,7 +186,7 @@ cannot, so this runs the CLI — everything below follows from that.
 | `exportReport` / `exportChart` | Already CLI commands (`depwatch chart <manifest> --out q.svg`); wrapping them would only add a prompt |
 | scope toggles, expand/collapse | The tree view they belong to does not exist here |
 
-**Different**
+**Different**:
 
 - **Findings pane** → a float (`:DepwatchReport`) and the quickfix list (`:DepwatchList`).
 - **Hover** → `:DepwatchHover`, on request, so it never competes with your LSP.

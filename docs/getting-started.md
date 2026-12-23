@@ -2,12 +2,12 @@
 
 ## Install and run
 
-```
+```sh
 npm install && npm run build
 node dist/cli.js check package.json
 ```
 
-```
+```text
 depwatch check <manifest>              # table: drift + pulse + viability + quadrant
 depwatch check <manifest> --json       # machine-readable, for CI
 depwatch check <manifest> --ci --max-libyears 50 --max-replace 0
@@ -29,7 +29,7 @@ cannot drift from what the code actually reads.
 | **lock file** — e.g. `package-lock.json`, `poetry.lock`, `Cargo.lock`, `Gemfile.lock`, `pubspec.lock`, `mix.lock`, `packages.lock.json`, `Chart.lock`, `.terraform.lock.hcl` | resolved | one |
 | **manifest** — e.g. `package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`, `pom.xml`, `*.csproj`, `*.tf`, a `Dockerfile` | range floors (or resolved, per file), so the total may be an **upper bound** | one |
 
-```
+```text
 depwatch check bom.json          # anything syft, trivy or cdxgen already produces
 ```
 

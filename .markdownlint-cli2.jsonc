@@ -1,0 +1,6 @@
+{
+  // A copy of the licence text, laid out by its author.
+  "ignores": [
+    "extensions/vscode/LICENSE.md"
+  ]
+}

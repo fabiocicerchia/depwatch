@@ -4,3 +4,4 @@
 
 .github/workflows/ci.yml        # typechecks and builds the VS Code extension too
 .github/workflows/depwatch.yml  # dogfoods the action from ./
+tsconfig.json                   # the @lib/* path aliases, and no strict-index checks

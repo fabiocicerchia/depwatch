@@ -14,7 +14,7 @@ on a normal save it is not in the picture either.
 ## Reading it
 
 | Measurement | When it happens |
-|---|---|
+| --- | --- |
 | `analyse` | Once per manifest per scan. Drift, timeline signals and viability for 200 dependencies, with every registry answer in hand. |
 | `quadrantSVG` | Once per manifest, whenever the report is rebuilt. |
 | `reportHtml` | The whole webview page — five manifests, a thousand table rows. |
@@ -30,7 +30,7 @@ single pixel.
 Three caches, each answering a different question:
 
 | Cache | Question | Lifetime |
-|---|---|---|
+| --- | --- | --- |
 | File stamps | Did the manifest or its lock actually change? | Per session |
 | Dependency signature | Are the deps and versions the same as last scan? | Per session |
 | Registry (`registry/`) | What versions exist for this package? | 12 hours |

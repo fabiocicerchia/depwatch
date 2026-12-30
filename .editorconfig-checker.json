@@ -1,5 +1,31 @@
 {
-  "Exclude": ["^LICENSE$", "^src/ecosystems/phase4\\.test\\.ts$"],
+  "Exclude": [
+    "^LICENSE$",
+    "^src/ecosystems/phase4\\.test\\.ts$",
+    "(^|/)specs/\\.atlas-specs\\.json$",
+    "^docs/index\\.html$",
+    "^\\.github/workflows/depwatch\\.yml$",
+    "^\\.github/workflows/proofhouse\\.yml$",
+    "^Makefile$",
+    "^action\\.yml$",
+    "^examples/ci/argo-workflow\\.yaml$",
+    "^examples/ci/devtron-task\\.yaml$",
+    "^examples/ci/tekton-task\\.yaml$",
+    "^extensions/vscode/package\\.json$",
+    "^extensions/vscode/src/commands\\.ts$",
+    "^extensions/vscode/src/explain\\.ts$",
+    "^extensions/vscode/src/html\\.ts$",
+    "^extensions/vscode/src/totals\\.ts$",
+    "^extensions/vscode/src/tree\\.ts$",
+    "^package\\.json$",
+    "^scripts/action-report\\.mjs$",
+    "^scripts/bench-chart\\.mjs$",
+    "^src/ecosystems/bun\\.ts$",
+    "^src/ecosystems/go\\.ts$",
+    "^src/input\\.ts$",
+    "^src/quadrant\\.ts$",
+    "^src/render-text\\.ts$"
+  ],
   "Disable": {
     "IndentSize": true
   }

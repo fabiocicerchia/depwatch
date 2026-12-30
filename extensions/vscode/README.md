@@ -242,17 +242,17 @@ Four things keep the cost down, in the order they get a chance to:
    a real monorepo lock is several times that; two stat calls are 0.004ms. The
    six-hourly re-check takes this path every time — it exists to re-ask the
    registries, not to re-read a file that has not moved.
-2. **The dependency signature.** If the deps and their versions are unchanged
+1. **The dependency signature.** If the deps and their versions are unchanged
    since the last scan, the previous report is reused and nothing runs at all.
    Editing the `scripts` block of a `package.json` costs one parse.
-3. **The TTL cache** — memory in front of disk, under the extension's global
+1. **The TTL cache** — memory in front of disk, under the extension's global
    storage. A published release is a historical fact, so a version list is good
    for 12 hours (`depwatch.cache.registryTtlHours`) and deep metadata for 72.
    A second window, or tomorrow's session, starts warm. Failures are cached for
    ten minutes in memory only, so a package that 404s is asked about once rather
    than once per dependency. When a refetch fails, the stale entry is served —
    offline degrades to yesterday's report, not to a blank one.
-4. **Concurrency limiting**: six requests in flight (`depwatch.concurrency`),
+1. **Concurrency limiting**: six requests in flight (`depwatch.concurrency`),
    one manifest at a time.
 
 **Memory** is bounded by `depwatch.cache.maxInMemory` (200 packages). A busy
